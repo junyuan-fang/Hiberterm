@@ -1,0 +1,56 @@
+{
+  "name": "hiberterm",
+  "version": "0.1.0",
+  "description": "Hiberterm — a Windows terminal that hibernates and resumes your sessions (and your Claude) after a reboot.",
+  "author": "Hiberterm",
+  "license": "MIT",
+  "main": "src/main/main.js",
+  "scripts": {
+    "patch": "node scripts/patch-node-pty.js",
+    "rebuild": "node scripts/patch-node-pty.js && electron-rebuild -f -w node-pty",
+    "build:renderer": "node esbuild.config.mjs",
+    "watch:renderer": "node esbuild.config.mjs --watch",
+    "prestart": "npm run build:renderer",
+    "start": "electron .",
+    "dev": "node esbuild.config.mjs && electron . --dev",
+    "postinstall": "node scripts/patch-node-pty.js && electron-rebuild -f -w node-pty || echo \"electron-rebuild failed; run 'npm run rebuild' manually\"",
+    "dist": "npm run build:renderer && electron-builder",
+    "smoke": "electron scripts/smoke-pty.js",
+    "fetch:busybox": "node scripts/fetch-busybox.js"
+  },
+  "dependencies": {
+    "@xterm/addon-fit": "^0.10.0",
+    "@xterm/addon-search": "^0.15.0",
+    "@xterm/addon-unicode11": "^0.8.0",
+    "@xterm/addon-web-links": "^0.11.0",
+    "@xterm/addon-webgl": "^0.18.0",
+    "@xterm/xterm": "^5.5.0",
+    "node-pty": "^1.0.0"
+  },
+  "devDependencies": {
+    "@electron/rebuild": "^3.6.0",
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8",
+    "esbuild": "^0.24.0"
+  },
+  "build": {
+    "appId": "com.hiberterm.app",
+    "productName": "Hiberterm",
+    "files": [
+      "src/**/*",
+      "assets/**/*",
+      "!**/*.ts"
+    ],
+    "win": {
+      "target": [
+        "nsis"
+      ],
+      "icon": "assets/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true
+    }
+  }
+}

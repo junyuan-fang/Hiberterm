@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="360" viewBox="0 0 1200 360" fill="none" role="img" aria-label="Hiberterm — a Windows terminal that hibernates and resumes your sessions after a reboot">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1020"/>
+      <stop offset="0.55" stop-color="#0e1428"/>
+      <stop offset="1" stop-color="#131a33"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#7c9cff"/>
+      <stop offset="0.5" stop-color="#a78bfa"/>
+      <stop offset="1" stop-color="#5eead4"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#a78bfa" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#a78bfa" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="soft" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="6"/>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="360" rx="20" fill="url(#bg)"/>
+  <ellipse cx="980" cy="120" rx="320" ry="220" fill="url(#glow)"/>
+
+  <!-- terminal window -->
+  <g transform="translate(64,72)">
+    <rect width="560" height="216" rx="14" fill="#070b16" stroke="#222b45" stroke-width="1.5"/>
+    <rect width="560" height="40" rx="14" fill="#0d1426"/>
+    <rect y="26" width="560" height="14" fill="#0d1426"/>
+    <circle cx="24" cy="20" r="6" fill="#ff5f57"/>
+    <circle cx="46" cy="20" r="6" fill="#febc2e"/>
+    <circle cx="68" cy="20" r="6" fill="#28c840"/>
+    <text x="280" y="25" text-anchor="middle" font-family="SFMono-Regular,Consolas,Menlo,monospace" font-size="13" fill="#5b6685">E:\code\Hiberterm</text>
+
+    <!-- restored session lines -->
+    <g font-family="SFMono-Regular,Consolas,Menlo,monospace" font-size="15">
+      <text x="22" y="78" fill="#5eead4">$</text>
+      <text x="42" y="78" fill="#c8d3f5">restored 7 tabs after reboot</text>
+      <text x="22" y="108" fill="#7c9cff">~</text>
+      <text x="42" y="108" fill="#8b96b8">E:\code\sv-auto-seg</text>
+      <text x="22" y="138" fill="#a78bfa">✦</text>
+      <text x="42" y="138" fill="#c8d3f5">claude --continue</text>
+      <text x="430" y="138" fill="#5eead4">resumed</text>
+      <text x="22" y="168" fill="#5eead4">$</text>
+      <rect x="44" y="156" width="11" height="18" fill="#5eead4">
+        <animate attributeName="opacity" values="1;0;1" dur="1.1s" repeatCount="indefinite"/>
+      </rect>
+    </g>
+  </g>
+
+  <!-- moon / hibernate motif -->
+  <g transform="translate(1012,86)">
+    <circle r="44" fill="none" stroke="url(#accent)" stroke-width="2.5" opacity="0.5"/>
+    <path d="M 18 -34 A 40 40 0 1 0 18 34 A 30 30 0 1 1 18 -34 Z" fill="url(#accent)" opacity="0.9"/>
+    <circle cx="-60" cy="-44" r="2.5" fill="#5eead4"/>
+    <circle cx="58" cy="-30" r="2" fill="#a78bfa"/>
+    <circle cx="46" cy="52" r="2.5" fill="#7c9cff"/>
+  </g>
+
+  <!-- wordmark -->
+  <g transform="translate(700,168)">
+    <text x="0" y="0" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-weight="800" font-size="62" fill="#f4f6ff" letter-spacing="-1.5">Hiber<tspan fill="url(#accent)">term</tspan></text>
+    <text x="2" y="40" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-weight="500" font-size="22" fill="#aeb8da">The terminal that survives a reboot.</text>
+    <text x="2" y="76" font-family="SFMono-Regular,Consolas,Menlo,monospace" font-size="15" fill="#6b7699">reboot → reopen → resume — Claude sessions included</text>
+  </g>
+</svg>

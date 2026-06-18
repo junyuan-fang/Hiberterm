@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' data:;"
+    />
+    <title>Hiberterm</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div id="titlebar">
+      <div class="brand">
+        <span class="logo">◧</span><span class="brand-name">Hiberterm</span>
+      </div>
+      <div id="tabs" class="tabs"></div>
+      <button id="newtab" class="icon-btn" title="New tab (Ctrl+Shift+T)">+</button>
+      <button id="newtab-menu" class="icon-btn caret" title="New tab with shell…">▾</button>
+      <div class="drag-spacer"></div>
+      <div class="toolbar">
+        <button id="btn-claude" class="icon-btn" title="Resume Claude in this folder">✦ Claude</button>
+        <button id="btn-vscode" class="icon-btn" title="Open this folder in VS Code">VS Code</button>
+        <button id="btn-palette" class="icon-btn" title="Command palette (Ctrl+Shift+P)">⌘</button>
+        <button id="btn-settings" class="icon-btn" title="Settings (Ctrl+,)">⚙</button>
+      </div>
+      <div class="winctl">
+        <button id="win-min" class="wbtn" title="Minimize">&#xE921;</button>
+        <button id="win-max" class="wbtn" title="Maximize">&#xE922;</button>
+        <button id="win-close" class="wbtn close" title="Close to tray">&#xE8BB;</button>
+      </div>
+    </div>
+
+    <div id="terms"></div>
+
+    <div id="statusbar">
+      <span id="status-shell" class="status-item"></span>
+      <span id="status-cwd" class="status-item cwd"></span>
+      <span class="status-spacer"></span>
+      <span id="status-claude" class="status-item hidden">✦ Claude resumable</span>
+      <span id="status-hint" class="status-item muted">Ctrl+Shift+P for commands</span>
+    </div>
+
+    <!-- Command palette -->
+    <div id="palette" class="overlay hidden">
+      <div class="palette-box">
+        <input id="palette-input" type="text" placeholder="Type a command…" autocomplete="off" />
+        <ul id="palette-list"></ul>
+      </div>
+    </div>
+
+    <!-- New-tab shell picker -->
+    <div id="shellmenu" class="overlay hidden">
+      <div class="palette-box small">
+        <div class="palette-title">Open new tab with…</div>
+        <ul id="shellmenu-list"></ul>
+      </div>
+    </div>
+
+    <!-- Settings -->
+    <div id="settings" class="overlay hidden">
+      <div class="settings-box">
+        <div class="settings-head">
+          <h2>Settings</h2>
+          <button id="settings-close" class="icon-btn">✕</button>
+        </div>
+        <div id="settings-body" class="settings-body"></div>
+        <div class="settings-foot muted" id="settings-foot"></div>
+      </div>
+    </div>
+
+    <script src="bundle.js"></script>
+  </body>
+</html>

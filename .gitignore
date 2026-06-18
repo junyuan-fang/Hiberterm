@@ -1,0 +1,13 @@
+node_modules/
+dist/
+out/
+*.log
+.DS_Store
+src/renderer/bundle.js
+src/renderer/bundle.js.map
+src/preload/preload.bundle.js
+src/preload/preload.bundle.js.map
+*.out.log
+*.err.log
+rebuild.log
+install.log

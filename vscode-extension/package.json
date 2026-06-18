@@ -1,0 +1,77 @@
+{
+  "name": "hiberterm-vscode",
+  "displayName": "Hiberterm",
+  "description": "Zero-friction session resume inside VS Code: remember & restore workspace terminals and resume Claude Code where you left off.",
+  "version": "0.1.0",
+  "publisher": "hiberterm",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "terminal",
+    "session",
+    "resume",
+    "claude",
+    "hiberterm"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "hiberterm.resumeClaude",
+        "title": "Hiberterm: Resume Claude Here",
+        "category": "Hiberterm"
+      },
+      {
+        "command": "hiberterm.restoreTerminals",
+        "title": "Hiberterm: Restore Workspace Terminals",
+        "category": "Hiberterm"
+      },
+      {
+        "command": "hiberterm.saveTerminals",
+        "title": "Hiberterm: Save Current Terminals",
+        "category": "Hiberterm"
+      },
+      {
+        "command": "hiberterm.openInHiberterm",
+        "title": "Hiberterm: Open in Hiberterm Desktop App",
+        "category": "Hiberterm"
+      }
+    ],
+    "configuration": {
+      "title": "Hiberterm",
+      "properties": {
+        "hiberterm.autoResumeClaude": {
+          "type": "boolean",
+          "default": false,
+          "description": "When enabled, automatically open a terminal and run 'claude --continue' on activation if the workspace folder has resumable Claude Code sessions."
+        },
+        "hiberterm.autoRestoreTerminals": {
+          "type": "boolean",
+          "default": false,
+          "description": "When enabled, automatically recreate previously-saved workspace terminals on activation. When disabled, you will be prompted instead."
+        },
+        "hiberterm.promptToRestoreTerminals": {
+          "type": "boolean",
+          "default": true,
+          "description": "When enabled (and auto-restore is off), prompt to restore saved workspace terminals on activation."
+        },
+        "hiberterm.claudeCommand": {
+          "type": "string",
+          "default": "claude",
+          "description": "The command used to launch Claude Code in a terminal."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "package": "vsce package"
+  }
+}
