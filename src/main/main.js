@@ -14,6 +14,28 @@ const { probeClaude } = require('./claude');
 const isDev = process.argv.includes('--dev');
 
 // ---------------------------------------------------------------------------
+// GPU / remote-session handling.
+// A GUI process launched in a non-interactive session can't reach the real
+// D3D11 device (it belongs to the physically-logged-in desktop session), so
+// ANGLE fails to create a swap chain (HRESULT 0x887A0022 =
+// DXGI_ERROR_DEVICE_REMOVED) and the GPU process crash-loops — even on a box
+// with a real GPU. This happens over an SSH session (OpenSSH sets
+// SSH_CONNECTION/SSH_CLIENT) and over Remote Desktop (SESSIONNAME = "RDP-..").
+// In those cases — or with an explicit --disable-gpu flag — fall back to
+// software rendering, which is plenty for a terminal.
+// ---------------------------------------------------------------------------
+const isSshSession = !!(process.env.SSH_CONNECTION || process.env.SSH_CLIENT);
+const isRdpSession =
+  process.platform === 'win32' && /^RDP-/i.test(process.env.SESSIONNAME || '');
+const forceSoftware =
+  process.argv.includes('--disable-gpu') || isSshSession || isRdpSession;
+if (forceSoftware) {
+  app.disableHardwareAcceleration();
+  app.commandLine.appendSwitch('disable-gpu');
+  app.commandLine.appendSwitch('disable-gpu-compositing');
+}
+
+// ---------------------------------------------------------------------------
 // Single instance — second launch focuses the existing window instead.
 // ---------------------------------------------------------------------------
 const gotLock = app.requestSingleInstanceLock();
@@ -43,6 +65,7 @@ const SETTINGS_DEFAULTS = {
   fontSize: 14,
   defaultShellId: null,
   claudeAutoResume: true,
+  copyOnSelect: false,
 };
 
 function userDataFile(name) {

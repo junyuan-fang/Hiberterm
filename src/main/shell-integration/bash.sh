@@ -22,4 +22,4 @@ case "$PROMPT_COMMAND" in
   *) PROMPT_COMMAND="__hiberterm_report${PROMPT_COMMAND:+;$PROMPT_COMMAND}" ;;
 esac
 
-printf '\033[36m  Hiberterm session protected — this tab will be restored after a reboot.\033[0m\n'
+printf '\033[36m  Hiberterm: session protected - this tab will be restored after a reboot.\033[0m\n'

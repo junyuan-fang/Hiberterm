@@ -12,6 +12,8 @@ function buildActions() {
     { name: 'Close current tab', hint: 'Ctrl+Shift+W', run: () => app.activeId && app.closeTab(app.activeId) },
     { name: 'Resume Claude in this folder', hint: '✦', run: () => app.resumeClaudeHere() },
     { name: 'Open folder in VS Code', run: () => app.openActiveInVSCode() },
+    { name: 'Copy selection', hint: 'Ctrl+Shift+C', run: () => app.copySelection() },
+    { name: 'Paste', hint: 'Ctrl+V', run: () => app.pasteClipboard() },
     { name: 'Next tab', hint: 'Ctrl+Tab', run: () => app.nextTab(1) },
     { name: 'Previous tab', hint: 'Ctrl+Shift+Tab', run: () => app.nextTab(-1) },
     { name: 'Increase font size', hint: 'Ctrl+=', run: () => app._fontDelta(1) },

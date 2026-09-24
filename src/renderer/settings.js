@@ -91,6 +91,16 @@ export async function openSettings(appInstance) {
   body.appendChild(row('Font family', 'CSS font stack for the terminal.',
     textInput(s.fontFamily, (v) => app.applyFont({ fontFamily: v }))));
 
+  // --- Clipboard ---
+  body.appendChild(sectionTitle('Clipboard'));
+  body.appendChild(row('Copy on select', 'Automatically copy text to the clipboard as soon as you select it.',
+    toggle(s.copyOnSelect, (v) => { app.settings.copyOnSelect = v; persist({ copyOnSelect: v }); })));
+  const cbHint = document.createElement('div');
+  cbHint.className = 'setting-desc';
+  cbHint.style.padding = '8px 0 2px';
+  cbHint.innerHTML = 'Copy: <b>Ctrl+Shift+C</b> · Paste: <b>Ctrl+V</b> / <b>Ctrl+Shift+V</b> · Right-click copies the selection or pastes · Middle-click pastes.';
+  body.appendChild(cbHint);
+
   // --- Default shell ---
   body.appendChild(sectionTitle('Shell'));
   const shellOpts = [{ value: '', label: 'Auto (recommended)' }, ...app.shells.map((sh) => ({ value: sh.id, label: sh.label }))];

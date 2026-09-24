@@ -20,13 +20,15 @@ export function newId() {
 }
 
 export class Term {
-  constructor({ id, theme, fontFamily, fontSize, onCwd, onCommand, onKey, onTitle }) {
+  constructor({ id, theme, fontFamily, fontSize, onCwd, onCommand, onKey, onTitle, onContext, onSelection }) {
     this.id = id || newId();
     this.cwd = null;
     this.lastCommand = null;
     this.onCwd = onCwd || (() => {});
     this.onCommand = onCommand || (() => {});
     this.onTitle = onTitle || (() => {});
+    this.onContext = onContext || (() => {});
+    this.onSelection = onSelection || (() => {});
 
     this.el = document.createElement('div');
     this.el.className = 'term-instance';
@@ -81,11 +83,38 @@ export class Term {
 
     this.term.onTitleChange((t) => this.onTitle(this.id, t));
     this.term.onData((d) => window.hiber.input(this.id, d));
+    this.term.onSelectionChange(() => this.onSelection(this));
+  }
+
+  hasSelection() {
+    return this.term.hasSelection();
+  }
+  getSelection() {
+    return this.term.getSelection();
+  }
+  clearSelection() {
+    this.term.clearSelection();
+  }
+  paste(text) {
+    if (text) this.term.paste(text);
   }
 
   mount(parent) {
     parent.appendChild(this.el);
     this.term.open(this.el);
+
+    // Right-click: copy the selection if there is one, otherwise paste
+    // (the Windows Terminal convention). Middle-click pastes.
+    this.el.addEventListener('contextmenu', (e) => {
+      e.preventDefault();
+      this.onContext(this, e);
+    });
+    this.el.addEventListener('auxclick', (e) => {
+      if (e.button === 1) {
+        e.preventDefault();
+        this.onContext(this, e, 'paste');
+      }
+    });
     // WebGL renderer for smooth scrolling; fall back gracefully.
     try {
       const webgl = new WebglAddon();

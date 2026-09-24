@@ -108,6 +108,8 @@ export class App {
       onCommand: (tid, cmd) => this._onCommand(tid, cmd),
       onTitle: (tid, title) => this._onTitle(tid, title),
       onKey: (e) => this._handleKey(e),
+      onContext: (term, ev, force) => this._handleContextMenu(term, force),
+      onSelection: (term) => this._handleSelectionChange(term),
     });
 
     const tabEl = this._renderTab(model);
@@ -386,10 +388,22 @@ export class App {
     if (ctrl && e.key === 'Tab') { this.nextTab(shift ? -1 : 1); return false; }
     if (ctrl && (k === '=' || k === '+')) { this._fontDelta(1); return false; }
     if (ctrl && k === '-') { this._fontDelta(-1); return false; }
-    if (ctrl && shift && k === 'v') {
-      navigator.clipboard.readText().then((txt) => {
-        if (this.activeId) window.hiber.input(this.activeId, txt);
-      });
+
+    const term = this.activeTerm();
+    // Copy: Ctrl+Shift+C or Ctrl+Insert
+    if (term && ((ctrl && shift && k === 'c') || (ctrl && e.key === 'Insert'))) {
+      this.copySelection(term);
+      return false;
+    }
+    // Smart Ctrl+C: copy when there's a selection, otherwise fall through so the
+    // shell still receives SIGINT (the normal terminal behavior).
+    if (term && ctrl && !shift && k === 'c' && term.hasSelection()) {
+      this.copySelection(term);
+      return false;
+    }
+    // Paste: Ctrl+V, Ctrl+Shift+V, or Shift+Insert
+    if (term && ((ctrl && k === 'v') || (shift && e.key === 'Insert'))) {
+      this.pasteClipboard(term);
       return false;
     }
     // Ctrl+1..9 -> jump to tab
@@ -399,6 +413,45 @@ export class App {
       return false;
     }
     return true;
+  }
+
+  // -------------------------------------------------------------------------
+  // Clipboard
+  // -------------------------------------------------------------------------
+  async copySelection(term) {
+    const t = term || this.activeTerm();
+    if (!t || !t.hasSelection()) return false;
+    try {
+      await navigator.clipboard.writeText(t.getSelection());
+      t.clearSelection();
+      this._toast('Copied');
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
+  async pasteClipboard(term) {
+    const t = term || this.activeTerm();
+    if (!t) return;
+    try {
+      const text = await navigator.clipboard.readText();
+      if (text) t.paste(text);
+    } catch { /* clipboard blocked */ }
+  }
+
+  // Right-click / middle-click: copy if there's a selection, else paste.
+  _handleContextMenu(term, force) {
+    if (force === 'paste') return this.pasteClipboard(term);
+    if (term.hasSelection()) return this.copySelection(term);
+    return this.pasteClipboard(term);
+  }
+
+  _handleSelectionChange(term) {
+    if (!this.settings.copyOnSelect) return;
+    if (term !== this.activeTerm()) return;
+    const sel = term.getSelection();
+    if (sel) navigator.clipboard.writeText(sel).catch(() => {});
   }
 
   _fontDelta(delta) {
